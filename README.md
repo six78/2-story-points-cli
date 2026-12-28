@@ -1,7 +1,4 @@
 ![ci](https://github.com/six78/2-story-points-cli/actions/workflows/ci.yml/badge.svg)
-[![Maintainability](https://api.codeclimate.com/v1/badges/7159536b897586bb0137/maintainability)](https://codeclimate.com/github/six78/2-story-points-cli/maintainability)
-[![Test Coverage](https://api.codeclimate.com/v1/badges/7159536b897586bb0137/test_coverage)](https://codeclimate.com/github/six78/2-story-points-cli/test_coverage)
-[![Go Report Card](https://goreportcard.com/badge/github.com/six78/2-story-points-cli)](https://goreportcard.com/report/github.com/six78/2-story-points-cli)
 
 # Lock, Stock and Two Story Points
 
@@ -14,16 +11,30 @@ Decentralized. Poker planning. In terminal.
 
 [//]: # (Fancy a web version? -> https://six78.github.io/2-story-points )
 
-# Description
+## Description
 
 - This is a CLI app for poker planning
-- We use [Waku](https://waku.org) for decantralized players communication
+- We use [Waku](https://waku.org) for decentralized players communication
 - Messages are end-to-end encrypted, the key is shared elsewhere as part of the room id
 
-# Build it your own
+## Install
+
+Take the archive for your system from the [latest release](https://github.com/six78/2-story-points-cli/releases/latest)
+(macOS and Linux, arm64 and x86_64), unpack it and run `./2sp`.
+
+## Build it yourself
+
+You need Go 1.21 or newer and `mockgen`, with `$(go env GOPATH)/bin` on your `PATH`:
+
+```shell
+go install go.uber.org/mock/mockgen@latest
+```
+
+Then:
+
  ```shell
  git clone https://github.com/six78/2-story-points-cli.git
- cd 2-story-points
+ cd 2-story-points-cli
  make build
  ./2sp
  ```
@@ -36,6 +47,10 @@ make run
 
 Now share your room id with friends and start estimating your issues!
 
-# Protocol
+## Protocol
 
 Description of the protocol can be found [here](docs/PROTOCOL.md).
+
+## License
+
+[Apache 2.0](LICENSE)
