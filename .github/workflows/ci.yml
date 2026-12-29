@@ -20,17 +20,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Set environment variables
-        run: |
-          echo "GIT_COMMIT_SHA=${{ github.event.pull_request.head.sha }}" >> "$GITHUB_ENV"
-          echo "GIT_BRANCH=${GITHUB_HEAD_REF}" >> "$GITHUB_ENV"
-
-      - name: Setup Code Climate
-        run: |
-          curl -L https://codeclimate.com/downloads/test-reporter/test-reporter-latest-linux-amd64 > /tmp/cc-test-reporter
-          chmod +x /tmp/cc-test-reporter
-          /tmp/cc-test-reporter before-build
-
       - uses: actions/checkout@v4
 
       - name: Set up Go
@@ -65,10 +54,6 @@ jobs:
               ./...
           cp c.out /tmp/test-results/coverage.out
           go tool cover -html=c.out -o /tmp/test-results/coverage.html
-          /tmp/cc-test-reporter after-build \
-            --id ${{ secrets.CC_TEST_REPORTER_ID }} \
-            --prefix "github.com/six78/2-story-points-cli" \
-            --exit-code $?
 
       - name: Report
         uses: dorny/test-reporter@v1.9.1
@@ -112,6 +97,7 @@ jobs:
         uses: golangci/golangci-lint-action@v6
         with:
           version: v1.56.2
+          args: --timeout=5m
 
     permissions:
       contents: read      # Required: allow read access to the content for analysis.
